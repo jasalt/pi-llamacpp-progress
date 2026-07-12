@@ -156,8 +156,12 @@ function patchFetch(pi: ExtensionAPI): void {
             if (typeof predicted === "number") {
               pi.events.emit("llamacpp:tokens_predicted", predicted);
             }
-          }).catch(() => {
-            // parsing errors are non-fatal
+          }).catch((err) => {
+            // parsing errors are non-fatal, but log once for visibility
+            if (!parseErrorLogged) {
+              parseErrorLogged = true;
+              console.warn("[llamacpp-progress] SSE parse failed:", (err as Error).message || err);
+            }
           });
 
           // Strip hop-by-hop headers that could mislead the client about
@@ -203,6 +207,7 @@ export default function (pi: ExtensionAPI) {
   let latestTokensPredicted = 0;
   let uiTimer: ReturnType<typeof setInterval> | null = null;
   let fetchPatched = false;
+  let parseErrorLogged = false;
 
   // ---- Listen for progress events from the parser ----
 
