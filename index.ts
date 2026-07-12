@@ -100,6 +100,7 @@ async function parseSSEStream(
 // ---------------------------------------------------------------------------
 
 let originalFetch: typeof globalThis.fetch | null = null;
+let parseErrorLogged = false;
 
 function patchFetch(pi: ExtensionAPI): void {
   if (originalFetch) return;
@@ -207,7 +208,6 @@ export default function (pi: ExtensionAPI) {
   let latestTokensPredicted = 0;
   let uiTimer: ReturnType<typeof setInterval> | null = null;
   let fetchPatched = false;
-  let parseErrorLogged = false;
 
   // ---- Listen for progress events from the parser ----
 
