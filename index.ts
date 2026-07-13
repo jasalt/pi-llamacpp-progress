@@ -31,7 +31,6 @@ interface ProgressData {
   timeMs: number;
   fraction: number;
   timedFraction: number;
-  timestamp: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -149,7 +148,6 @@ function patchFetch(pi: ExtensionAPI): void {
                   total > cache
                     ? Math.max(0, Math.min(1, (processed - cache) / (total - cache)))
                     : 0,
-                timestamp: Date.now(),
               } satisfies ProgressData);
             }
 
@@ -300,10 +298,6 @@ export default function (pi: ExtensionAPI) {
 
     if (ctx.hasUI && !uiTimer) {
       uiTimer = setInterval(() => {
-        // Stale progress after 3s
-        if (latestProgress && Date.now() - latestProgress.timestamp > 3000) {
-          latestProgress = null;
-        }
         updateDisplay(ctx);
         if (widgetEnabled && widgetKey) {
           ctx.ui.setWidget(widgetKey, buildWidgetLines(), { placement: "belowEditor" });
