@@ -309,7 +309,11 @@ export default function (pi: ExtensionAPI) {
       uiTimer = setInterval(() => {
         updateDisplay(ctx);
         if (widgetEnabled && widgetKey) {
-          ctx.ui.setWidget(widgetKey, buildWidgetLines(), { placement: "belowEditor" });
+          if (latestProgress && latestProgress.fraction < 1) {
+            ctx.ui.setWidget(widgetKey, buildWidgetLines(), { placement: "belowEditor" });
+          } else {
+            ctx.ui.setWidget(widgetKey, undefined);
+          }
         }
       }, 200);
     }
