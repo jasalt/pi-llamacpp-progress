@@ -233,6 +233,10 @@ export default function (pi: ExtensionAPI) {
 
   // ---- Display helpers ----
 
+  function promptRate(pp: ProgressData): number {
+    return pp.timeMs > 0 ? Math.max(0, pp.processed - pp.cache) * 1000 / pp.timeMs : 0;
+  }
+
   function updateDisplay(ctx?: ExtensionContext): void {
     if (!ctx?.ui) return;
     if (!displayEnabled || !isLocalhost(ctx.model)) {
@@ -255,12 +259,15 @@ export default function (pi: ExtensionAPI) {
     const pct = Math.round(pp.timedFraction * 100);
 
     if (pp.fraction < 1) {
+      const rate = promptRate(pp);
+      const eta = rate > 0 ? ` ETA ${Math.ceil(Math.max(0, pp.total - pp.processed) / rate)}s` : "";
       ctx.ui.setStatus(
         "llamacpp",
         muted("⚡") +
           warning(` ${pct}%`) +
           dim(` ${pp.processed}/${pp.total}`) +
-          dim(` ${pp.timeMs}ms`),
+          dim(` ${rate.toFixed(1)} tok/s${eta}`) +
+          dim(` ${(pp.timeMs / 1000).toFixed(1)}s`),
       );
     } else if (latestTokensPredicted > 0) {
       ctx.ui.setStatus(
@@ -277,10 +284,12 @@ export default function (pi: ExtensionAPI) {
     const pp = latestProgress;
     const pct = (pp.timedFraction * 100).toFixed(1);
     const overallPct = (pp.fraction * 100).toFixed(1);
+    const rate = promptRate(pp);
+    const eta = rate > 0 ? `  |  ETA: ${Math.ceil(Math.max(0, pp.total - pp.processed) / rate)}s` : "";
     const lines = [
       "⚡ llamacpp progress",
-      `  Prompt: ${pp.processed}/${pp.total} tok (${pct}% adj, ${overallPct}% raw)`,
-      `  Cache:  ${pp.cache} tok hit  |  Time: ${pp.timeMs}ms`,
+      `  Prompt: ${pp.processed}/${pp.total} tok (${pct}% adj, ${overallPct}% raw)  |  Speed: ${rate.toFixed(1)} tok/s`,
+      `  Cache:  ${pp.cache} tok hit  |  Time: ${(pp.timeMs / 1000).toFixed(1)}s${eta}`,
     ];
     if (latestTokensPredicted > 0) {
       lines.push(`  Gen:    ${latestTokensPredicted} tokens predicted`);
