@@ -306,7 +306,7 @@ export default function (pi: ExtensionAPI) {
         }
         updateDisplay(ctx);
         if (widgetEnabled && widgetKey) {
-          ctx.ui.setWidget(widgetKey, buildWidgetLines());
+          ctx.ui.setWidget(widgetKey, buildWidgetLines(), { placement: "belowEditor" });
         }
       }, 200);
     }
