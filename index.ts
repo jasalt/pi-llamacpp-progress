@@ -236,11 +236,11 @@ export default function (pi: ExtensionAPI) {
   // ---- Display helpers ----
 
   function updateDisplay(ctx?: ExtensionContext): void {
-    if (!displayEnabled) {
-      ctx?.ui.setStatus("llamacpp", undefined);
+    if (!ctx?.ui) return;
+    if (!displayEnabled || !isLocalhost(ctx.model)) {
+      ctx.ui.setStatus("llamacpp", undefined);
       return;
     }
-    if (!ctx?.ui) return;
 
     const theme = ctx.ui.theme;
     const dim = (s: string) => theme.fg("dim", s);
@@ -318,9 +318,12 @@ export default function (pi: ExtensionAPI) {
         patchFetch(pi);
         fetchPatched = true;
       }
-    } else if (fetchPatched) {
-      unpatchFetch();
-      fetchPatched = false;
+    } else {
+      if (fetchPatched) {
+        unpatchFetch();
+        fetchPatched = false;
+      }
+      updateDisplay(ctx);
     }
   });
 
