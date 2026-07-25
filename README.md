@@ -1,3 +1,5 @@
+# llamacpp-progress
+
 [Pi coding agent](https://github.com/earendil-works/pi) extension showing prompt processing metrics from [llama.cpp](https://github.com/ggml-org/llama.cpp) server (or [Ramalama](https://github.com/containers/ramalama)).
 
 Extension is enabled with `/llamacpp-progress` command which also supports some args (`on|off|stats|widget`) that control how the prompt processing data is shown (the parts with lightning symbol ⚡).
@@ -54,7 +56,7 @@ curl --request POST --url "http://localhost:11434/completion" --header "Content-
   }'
 ```
 
-Example response stream where two first lines contain prompt processing data that this extension shows:
+Example response stream where first two lines contain prompt processing data that this extension shows:
 
 ```
 data: {"index":0,"content":"","tokens":[0],"stop":false,"id_slot":-1,"tokens_predicted":0,"tokens_evaluated":3,"prompt_progress":{"total":3,"cache":0,"processed":0,"time_ms":0}}
