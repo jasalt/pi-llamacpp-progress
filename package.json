@@ -1,0 +1,11 @@
+{
+  "name": "pi-llamacpp-progress",
+  "version": "1.0.0",
+  "description": "Pi extension showing prompt processing metrics from llama.cpp server",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./index.ts"],
+    "image": "https://github.com/user-attachments/assets/36b50b10-e97b-4642-b3e5-859c9236aedc"
+  }
+}

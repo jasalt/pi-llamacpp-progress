@@ -6,6 +6,39 @@ Extension is enabled with `/llamacpp-progress` command which also supports some 
 
 Without this extension the only UI feedback during prompt processing is the "Working..." spinner while more detailed status is updated in llama.cpp server logs.
 
+## Install
+
+### From Git (recommended)
+
+```bash
+pi install https://github.com/jasalt/pi-llamacpp-progress
+```
+
+Or with an explicit `git:` prefix and optional version ref:
+
+```bash
+pi install git:github.com/jasalt/pi-llamacpp-progress
+pi install git:github.com/jasalt/pi-llamacpp-progress@v1.0.0
+```
+
+To install for a specific project only (writes to `.pi/settings.json`):
+
+```bash
+pi install -l https://github.com/jasalt/pi-llamacpp-progress
+```
+
+### Try without installing
+
+```bash
+pi -e git:github.com/jasalt/pi-llamacpp-progress
+```
+
+### Remove
+
+```bash
+pi remove https://github.com/jasalt/pi-llamacpp-progress
+```
+
 ## Background
 
 llama.cpp streams prompt processing data when called with extra request parameter `"return_progress": true` which is not utilized out of the box. 
